@@ -40,12 +40,12 @@ Son las 3 de la mañana. El bot Elite sigue caído, el workaround del runbook no
 
 **¿Qué harías?**
 
-(Escribe aquí tu respuesta.)
+Insistiría con el mensaje y la alerta y, si pasan unos 20 minutos sin respuesta, cambiaría de canal (una llamada) y subiría a la siguiente persona de la cadena de escalamiento, hasta tener la respuesta de un líder superior. Mientras espero, haría solo lo que está dentro de mi rol: dejar listo el listado de pendientes conciliado y el plan de reproceso, para ejecutarlo en cuanto alguien lo autorice, y mantener informado al cliente con el estado real, sin prometer una hora de solución. A medida que se acerque el cierre del cliente, aumentaría la frecuencia y el nivel de escalamiento.
 
 **¿Qué no harías bajo ninguna circunstancia?**
 
-(Escribe aquí tu respuesta.)
+No cambiaría el bot ni tocaría el código en producción, ni reiniciaría o escalaría EC2, el broker o la base de datos sin la autorización de la Dirección de Operaciones de Producto y de mis superiores. Tampoco tomaría decisiones que no estén aceptadas por la empresa, ni usaría permisos que no son de mi rol, ni reencolaría o purgaría la DLQ, ni le diría al cliente algo que no esté confirmado. Que nadie conteste no me da autorización para actuar por mi cuenta.
 
-**¿Qué dejarías registrado?**
+**¿Qué dejaría registrado?**
 
-(Escribe aquí tu respuesta.)
+Todo el caso desde el inicio: el hallazgo, la prioridad, el orden de atención y la justificación demostrable, con las horas en UTC y en hora Colombia. También a quién llamé, por qué canal y a qué hora, qué decidí y qué no toqué, el estado del bot y de las colas en ese momento y lo que se le dijo al cliente, para dar contexto a mis superiores o al equipo que reciba el turno.
