@@ -1,0 +1,15 @@
+# PARTE 5 · MEJORA: alerta automática de ejecuciones fallidas
+- **Qué encontré:** nada avisó de los fallos. Radicación (Elite) falló el 17-oct y el primer aviso fue el correo del cliente, 2 días y 9 h después del FAILED (03:02 UTC del 17-oct). Facturación fallaba desde el 15-oct (3200 en DLQ) e informes desde el 14-oct.
+- **Por qué este y no otro:** los tres problemas independientes siguen abiertos por lo mismo: nadie los vio. Los demás dependen de otros: los datos de pacientes en el log, del RPA Developer; la DLQ de Cliente B, de ese cliente; la memoria, de infraestructura. Esto sí depende de Operación.
+- **Qué hice:** `alertas.py`, con dos reglas sobre el tablero. Elite o Critical: alerta al primer fallo (P1 o P2). Standard: alerta con 2 fallos en 3 días (P3). Los días sin ejecución esperada no cuentan.
+- **Cómo comprobé:** backtest sobre el Anexo B (`python alertas.py anexos`) y 4 pruebas en `test_alertas.py` (`python -m unittest -v`, 11 en total). Resultado:
+  - radicación: primer fallo 17-oct, primera alerta 17-oct (P1)
+  - facturación: primer fallo 15-oct, primera alerta 15-oct (P2)
+  - informes: primer fallo 14-oct, primera alerta 16-oct (P3)
+  - autorizaciones y kardex: sin alertas (kardex no cuenta los fines de semana)
+- **Qué le falta:**
+  - Solo imprime: falta enviarlo a un canal real (correo, chat o guardia) y programarlo.
+  - El tablero es diario; lo ideal es evaluar al terminar cada ejecución. Confirmar con el RPA Developer cada cuánto se actualiza.
+  - Repite el aviso cada día (12 para 3 incidentes); falta agrupar por racha.
+  - No cubre colas sin consumidor ni DLQ que crecen (el script de la Parte 4 las lista, pero no alerta).
+  - Los umbrales (primer fallo, 2 de 3 días) los debe validar el líder técnico.
