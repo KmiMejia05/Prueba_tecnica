@@ -19,7 +19,6 @@ Para planear el cierre del miércoles, ¿me confirmas hasta qué hora lo reciben
 Muchas gracias.
 ## 3c. Reporte de las 11:00 · Coordinadora de Facturación
 
-> **Borrador de idea.** Cámbialo por lo que tú decidirías y borra esta nota antes del commit.
 
 Hola. Te respondo tus dos preguntas y te cuento cómo vamos.
 Con la memoria: infraestructura confirmó que hoy amplía la memoria del servidor, pero todavía no nos da una hora. Apenas la tengamos te escribo; hasta entonces no puedo prometerte ninguna.
