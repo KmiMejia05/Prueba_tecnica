@@ -1,0 +1,37 @@
+RESUMEN DE TURNO
+
+1. ANEXO A - lineas por nivel
+   DEBUG: 2
+   INFO: 20
+   WARN: 4
+   ERROR: 12
+   FATAL: 1
+   (el extracto omite 187 lineas ERROR identicas; no estan en la cuenta)
+   Primer ERROR: 2026-10-17 02:31:14 UTC = 2026-10-16 21:31:14 hora Colombia (UTC-5)
+
+2. ANEXO A - lineas con datos de paciente (enmascaradas)
+   2026-10-17 02:09:31 UTC DEBUG [worker-1] payload=FE-88612 paciente_id=[ENMASCARADO] nombre=[ENMASCARADO] dx=[ENMASCARADO] valor=2840000
+   2026-10-17 02:09:44 UTC DEBUG [worker-1] payload=FE-88613 paciente_id=[ENMASCARADO] nombre=[ENMASCARADO] dx=[ENMASCARADO] valor=5120000
+
+3. ANEXO B - duracion del ultimo dia > 50% sobre el promedio de los 3 primeros dias
+   bot_autorizaciones: 22.0 min -> 44 min (+100%)
+
+4. ANEXO B - dias con exito < 100 % (sin dias sin ejecucion esperada)
+   bot_radicacion_eps 2026-10-17: 0/1 (0%)
+   bot_radicacion_eps 2026-10-18: 0/1 (0%)
+   bot_radicacion_eps 2026-10-19: 0/1 (0%)
+   bot_facturacion_electronica 2026-10-15: 11/12 (92%)
+   bot_facturacion_electronica 2026-10-16: 11/12 (92%)
+   bot_facturacion_electronica 2026-10-17: 11/12 (92%)
+   bot_facturacion_electronica 2026-10-18: 11/12 (92%)
+   bot_facturacion_electronica 2026-10-19: 11/12 (92%)
+   bot_informes_internos 2026-10-14: 0/1 (0%)
+   bot_informes_internos 2026-10-16: 0/1 (0%)
+   bot_informes_internos 2026-10-17: 0/1 (0%)
+   bot_informes_internos 2026-10-18: 0/1 (0%)
+   bot_informes_internos 2026-10-19: 0/1 (0%)
+
+5. ANEXO C - colas con mensajes y sin consumidores (sin contar DLQ)
+   q.radicacion.eps: 1030 mensajes, mas antiguo 2 dias 9 horas
+   DLQ con mas de 100 mensajes
+   q.facturacion.electronica.dlq: 3200 mensajes, mas antiguo 4 dias 2 horas
